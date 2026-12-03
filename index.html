@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f15">
+  <meta name="description" content="Kenali Legend of Rakshaka: dunia fantasi bernuansa Nusantara, makhluk legenda, dan pusaka dalam balutan pixel art.">
+  <title>Legend of Rakshaka — Legenda Kembali Hidup</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="preload" href="assets/logo.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="fireflies" aria-hidden="true"></div>
+  <a class="skip-link" href="#tentang">Lewati ke konten</a>
+  <header class="header">
+    <a class="brand" href="#beranda" aria-label="Legend of Rakshaka, beranda"><img src="assets/logo.png" width="480" height="214" alt="Legend of Rakshaka"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Buka navigasi"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a><a href="#dunia">Dunia</a><a href="#bestiarium">Bestiarium</a><a href="#pusaka">Pusaka</a>
+    </nav>
+    <a class="nav-cta" href="#jelajahi">Mulai menjelajah <span aria-hidden="true">✦</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero.png" alt="" fetchpriority="high"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span></span> SEBUAH DUNIA DARI LEGENDA NUSANTARA <span></span></p>
+        <h1 id="hero-title"><img class="hero-logo" src="assets/logo.png" width="480" height="214" alt="Legend of Rakshaka"></h1>
+        <p class="hero-tagline">Saat legenda kembali hidup.</p>
+        <p class="hero-description">Melangkah ke dunia penuh misteri. Temui makhluk legenda.<br class="desktop-break"> Temukan kisah di balik setiap pusaka.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#tentang">Jelajahi dunia Rakshaka <span aria-hidden="true">✧</span></a><a class="button button-ghost" href="#dunia"><span class="small-diamond" aria-hidden="true"></span> Lihat dunianya</a></div>
+      </div>
+      <div class="hero-bottom"><span>FANTASI NUSANTARA <b>·</b> PIXEL ART <b>·</b> PETUALANGAN 2D</span><a href="#tentang" class="scroll-hint"><span aria-hidden="true"></span> Gulir untuk menjelajah</a></div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span></span> ✦ <span></span></div>
+
+    <aside class="development-note" aria-labelledby="development-title">
+      <span class="development-mark" aria-hidden="true">✦</span>
+      <div><h2 id="development-title">Game ini masih dalam tahap pengembangan</h2><p>Visual, fitur, dan konten dapat berubah seiring pengembangan. Yang kamu lihat di sini baru sebagian: masih banyak musuh dan pusaka di dalam game yang bisa kamu temukan saat menjelajah.</p></div>
+    </aside>
+
+    <section class="section about" id="tentang" aria-labelledby="about-title">
+      <div class="about-copy"><p class="eyebrow">TENTANG PERJALANAN INI</p><h2 id="about-title">Bukan sekadar cerita.<br>Ini <em>dunia yang bisa<br class="desktop-break"> kamu jelajahi.</em></h2><p>Legend of Rakshaka membawa nuansa legenda Nusantara ke dalam dunia game 2D. Candi yang sunyi, cahaya sukma, dan sosok-sosok misterius menjadi bagian dari perjalanan ini.</p><p>Kenali karakter, telusuri suasananya, dan lihat kembali pusaka yang akrab dalam cerita rakyat melalui sentuhan pixel art.</p><div class="about-tags"><span>Mitologi Nusantara</span><span>2D pixel art</span><span>Dalam pengembangan</span></div></div>
+      <figure class="character-scene"><div class="scene-topline"><span>DI BALIK GERBANG</span><span aria-hidden="true">✧</span></div><div class="scene-layer lobby-layer-1"></div><div class="scene-layer lobby-layer-2"></div><div class="scene-layer lobby-layer-3"></div><div class="scene-layer courtyard-layer"></div><div class="player-sprite" role="img" aria-label="Karakter utama Legend of Rakshaka"></div><figcaption>Setiap perjalanan dimulai dengan satu langkah.</figcaption></figure>
+    </section>
+
+    <section class="world-section" id="dunia" aria-labelledby="world-title">
+      <div class="section section-inner"><div class="section-heading"><div><p class="eyebrow">JEJAK DUNIA RAKSHAKA</p><h2 id="world-title">Di antara yang nyata<br>dan <em>yang tak terlihat.</em></h2></div><p>Cahaya di kejauhan. Gerbang yang menunggu.<br>Intip suasana dunia yang akan kamu masuki.</p></div>
+      <div class="world-grid">
+        <button class="world-card world-night" type="button" data-world="night" aria-label="Perbesar visual Malam di Tanah Legenda"><span class="world-image night-image" aria-hidden="true"></span><span class="world-vignette"></span><span class="world-card-copy"><span class="eyebrow">MISTERI DALAM GELAP</span><strong>Malam di Tanah Legenda</strong><span>Di bawah bulan, kisah mulai terbangun.</span></span><span class="expand-icon" aria-hidden="true">＋</span></button>
+        <button class="world-card world-coast" type="button" data-world="coast" aria-label="Perbesar visual Pesisir yang Menyimpan Rahasia"><span class="world-image coast-layer-1" aria-hidden="true"></span><span class="world-image coast-layer-2" aria-hidden="true"></span><span class="world-image coast-layer-3" aria-hidden="true"></span><span class="world-image coast-layer-4" aria-hidden="true"></span><span class="world-vignette"></span><span class="world-card-copy"><span class="eyebrow">MENYUSURI CAKRAWALA</span><strong>Pesisir yang Menyimpan Rahasia</strong><span>Di tepi air, ada cerita yang belum usai.</span></span><span class="expand-icon" aria-hidden="true">＋</span></button>
+      </div><p class="asset-caption">Tampilan lingkungan dari aset game. Visual dapat berubah selama pengembangan.</p></div>
+    </section>
+
+    <section class="section bestiary" id="bestiarium" aria-labelledby="bestiary-title">
+      <div class="section-heading"><div><p class="eyebrow">CATATAN BESTIARIUM</p><h2 id="bestiary-title">Kamu mungkin pernah<br>mendengar <em>nama mereka.</em></h2></div><p>Kini, lihat wujud mereka di dunia Rakshaka.<br>Pilih sosok untuk membuka catatannya. Masih banyak musuh lain di dalam game yang menunggu untuk kamu temukan.</p></div>
+      <div class="bestiary-layout">
+        <div class="creature-stage"><div class="sigil" aria-hidden="true"><span>✦</span></div><div id="creature-sprite" class="creature-sprite sprite-gupala" role="img" aria-label="Sprite Gupala"></div><span class="stage-label">ARSIP MAKHLUK LEGENDA</span><span class="stage-corner top-left"></span><span class="stage-corner bottom-right"></span></div>
+        <div class="creature-info"><div class="creature-selector" role="group" aria-label="Pilih makhluk"><button type="button" data-creature="gupala" aria-pressed="true">Gupala</button><button type="button" data-creature="kuntilanak" aria-pressed="false">Kuntilanak</button><button type="button" data-creature="banaspati" aria-pressed="false">Banaspati</button><button type="button" data-creature="nyi" aria-pressed="false">Nyi Roro Kidul</button></div><div class="creature-description" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="creature-type">ARCA PENJAGA</p><h3 id="creature-name">Gupala</h3><p id="creature-text">Sosok penjaga berwujud arca batu. Tubuh kokoh, ornamen berukir, dan gada besar membuat kehadirannya sulit diabaikan di dunia Rakshaka.</p><div class="creature-note"><span aria-hidden="true">✧</span><span id="creature-note">Batu yang diam belum tentu tak bernyawa.</span></div></div><p class="small-note">Interpretasi karakter untuk dunia fiksi Legend of Rakshaka.</p></div>
+      </div>
+    </section>
+
+    <section class="relic-section" id="pusaka" aria-labelledby="relic-title"><div class="section section-inner">
+      <div class="section-heading"><div><p class="eyebrow">PENINGGALAN PENUH KISAH</p><h2 id="relic-title">Satu pusaka.<br><em>Seribu cerita.</em></h2></div><p>Lebih dari sebuah benda.<br>Kenali koleksi pusaka dalam dunia Rakshaka.</p></div>
+      <p class="collection-note">Ini baru sebagian koleksi pusaka. Masih banyak lagi pusaka di dalam game yang menunggu untuk kamu temukan.</p>
+      <div class="relic-grid">
+        <button class="relic-card" type="button" data-relic="keris"><span class="relic-image"><img src="assets/keris.png" width="64" height="64" alt="" loading="lazy"></span><span class="relic-type">SENJATA</span><strong>Keris Mpu Gandring</strong><span class="relic-more">Buka catatan <span aria-hidden="true">＋</span></span></button>
+        <button class="relic-card" type="button" data-relic="kujang"><span class="relic-image"><img src="assets/kujang.png" width="64" height="64" alt="" loading="lazy"></span><span class="relic-type">SENJATA</span><strong>Kujang Pusaka</strong><span class="relic-more">Buka catatan <span aria-hidden="true">＋</span></span></button>
+        <button class="relic-card" type="button" data-relic="zirah"><span class="relic-image"><img src="assets/zirah.png" width="64" height="64" alt="" loading="lazy"></span><span class="relic-type">PELINDUNG</span><strong>Zirah Antakusuma</strong><span class="relic-more">Buka catatan <span aria-hidden="true">＋</span></span></button>
+        <button class="relic-card" type="button" data-relic="jimat"><span class="relic-image"><img src="assets/jimat.png" width="64" height="64" alt="" loading="lazy"></span><span class="relic-type">JIMAT</span><strong>Jimat Kalimasada</strong><span class="relic-more">Buka catatan <span aria-hidden="true">＋</span></span></button>
+        <button class="relic-card" type="button" data-relic="selendang"><span class="relic-image"><img src="assets/selendang.png" width="64" height="64" alt="" loading="lazy"></span><span class="relic-type">PUSAKA</span><strong>Selendang Bidadari</strong><span class="relic-more">Buka catatan <span aria-hidden="true">＋</span></span></button>
+        <button class="relic-card" type="button" data-relic="tirta"><span class="relic-image"><img src="assets/tirta.png" width="64" height="64" alt="" loading="lazy"></span><span class="relic-type">BEKAL</span><strong>Air Tirta Amerta</strong><span class="relic-more">Buka catatan <span aria-hidden="true">＋</span></span></button>
+      </div>
+    </div></section>
+
+    <section class="closing" id="jelajahi" aria-labelledby="closing-title"><div class="closing-ornament" aria-hidden="true">✦</div><p class="eyebrow">PERJALANAN BARU DIMULAI</p><h2 id="closing-title">Ada legenda<br>yang menunggu <em>untuk ditemukan.</em></h2><p>Legend of Rakshaka masih dalam tahap pengembangan.<br>Masih banyak musuh dan pusaka lain di dalam game untuk kamu temukan.</p><a class="button button-gold" href="#bestiarium">Buka bestiarium <span aria-hidden="true">✧</span></a><span class="release-note">Informasi demo dan tanggal rilis akan ditambahkan di sini.</span></section>
+  </main>
+  <footer><a class="footer-brand" href="#beranda">LEGEND OF <strong>RAKSHAKA</strong></a><p>Terinspirasi legenda. Dihidupkan dalam piksel.</p><a href="#beranda">Kembali ke awal</a></footer>
+
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Nyalakan musik latar"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Musik: mati</span></button>
+  <audio id="background-music" src="assets/theme.ogg?v=lobby-v3" preload="none" loop></audio>
+  <span class="sr-only" id="audio-status" role="status"></span>
+
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Tutup detail">×</button><div id="dialog-art" class="dialog-art"></div><div class="dialog-copy"><p class="eyebrow" id="dialog-label"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p></div></dialog>
+</body>
+</html>
