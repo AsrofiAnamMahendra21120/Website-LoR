@@ -34,3 +34,87 @@ dialog{width:min(860px,calc(100% - 32px));max-height:90svh;padding:0;background:
 @media(max-width:1240px){.development-note{margin-inline:28px}}
 @media(max-width:700px){.development-note{margin:28px 22px 0;padding:20px;gap:12px}.development-note h2{font-size:20px}.development-note p,.collection-note{font-size:16px}.section-heading>p{max-width:100%}.creature-selector button{font-size:14px}.firefly:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.fireflies{display:none}}
+
+
+/* Portrait artwork and flexible phone layout (including 320px screens). */
+.hero-art picture{display:block;width:100%;height:100%}
+@media(max-width:700px){
+  .hero{height:auto;min-height:max(780px,100svh);max-height:none;padding:120px 22px 32px;flex-direction:column;justify-content:center;gap:46px}
+  .hero-art img{width:100%;height:100%;max-width:100%;margin:0;object-fit:cover;object-position:center;opacity:1}
+  .hero-shade{background:linear-gradient(180deg,#070c1830 0%,#080f1520 24%,#080f1530 60%,#080f1580 88%,var(--bg) 100%)}
+  .hero-content{flex:none;min-width:0}
+  .hero-bottom{position:static;flex:none;width:100%;gap:16px;text-align:center;font-size:12px;line-height:1.8;letter-spacing:.5px}
+  .hero-bottom b{margin:0 5px}
+  .hero-eyebrow{font-size:12px;letter-spacing:1.3px}
+  .hero-eyebrow span{flex-shrink:0;width:10px}
+  .hero h1{width:min(100%,440px);margin:24px auto 18px}
+  .hero-tagline{font-size:clamp(25px,6.5vw,32px)}
+  .hero-description,.section-heading>p,.closing>p:not(.eyebrow),.dialog-copy p{font-size:16px}
+  .hero-actions .button{width:min(100%,300px);min-height:48px;gap:12px;padding-inline:16px}
+  .about,.world-grid,.bestiary-layout{grid-template-columns:minmax(0,1fr)}
+  .about-copy,.creature-info,.development-note>div{min-width:0}
+  .relic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .relic-card{min-width:0}
+  .relic-card strong{overflow-wrap:anywhere;font-size:20px}
+  .creature-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .creature-selector button{min-height:44px;font-size:16px;padding:8px}
+  .world-card-copy{left:20px;right:20px}
+  .world-card-copy strong{font-size:24px}
+  .world-card-copy>span:last-child{font-size:14px}
+  .character-scene{height:auto;aspect-ratio:1.25}
+  .sound-toggle{min-height:44px;bottom:max(14px,env(safe-area-inset-bottom));font-size:14px}
+  .dialog-close{width:44px;height:44px}
+  .dialog-copy{padding:24px 20px}
+  .dialog-copy h2{overflow-wrap:anywhere}
+  footer{padding-bottom:100px}
+}
+@media(max-width:360px){
+  .hero{padding-inline:18px}
+  .section{padding-inline:18px}
+  .development-note{margin-inline:18px;padding:16px}
+  .relic-card{padding-inline:10px}
+  .relic-card strong{font-size:18px}
+  .relic-more{font-size:12px}
+  .hero-eyebrow{letter-spacing:.7px}
+  .hero-bottom{font-size:11px}
+}
+
+/* Animate content as it enters the viewport, independent of hover transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-enter {
+    animation: scroll-enter 540ms cubic-bezier(.2, .65, .3, 1) var(--scroll-delay, 0ms) backwards;
+  }
+
+  .scroll-enter:focus-within {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  @keyframes scroll-enter {
+    from {
+      opacity: .25;
+      translate: 0 16px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @media (min-width: 701px) {
+    .world-card:nth-child(2),
+    .relic-card:nth-child(3n + 2) {
+      --scroll-delay: 65ms;
+    }
+
+    .relic-card:nth-child(3n) {
+      --scroll-delay: 130ms;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .relic-card:nth-child(even) {
+      --scroll-delay: 65ms;
+    }
+  }
+}

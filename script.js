@@ -145,6 +145,25 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
 }
 
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const scrollReveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      if (!target.matches(':focus-within')) target.classList.add('scroll-enter');
+      scrollReveal.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px 24px' });
+
+  const revealTargets = [
+    '.development-note', '.about-copy', '.character-scene',
+    '.section-heading', '.world-card', '.asset-caption',
+    '.creature-stage', '.creature-info', '.collection-note', '.relic-card',
+    '.closing > *', 'footer > *'
+  ];
+
+  document.querySelectorAll(revealTargets.join(', ')).forEach(target => scrollReveal.observe(target));
+}
+
 
 // The decorative layer belongs to the full document and scrolls with its content.
 // CSS handles motion; no animation loop or scroll listener is needed.

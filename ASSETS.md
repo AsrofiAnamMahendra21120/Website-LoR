@@ -47,3 +47,9 @@ Font Pixelify Sans menggunakan SIL Open Font License; lihat `assets/OFL.txt`. Mu
 
 Kuntilanak memiliki 9 slot pada gambar, tetapi hanya 8 frame awal yang terisi. Animasi harus melewati hanya 8 frame agar tidak berkedip hilang. Seluruh layer lingkungan berukuran 720 × 405; logo 480 × 214; hero 1460 × 450; ikon artefak 64 × 64.
 
+
+## Wallpaper mobile
+
+`assets/hero-mobile-portrait.png`: adaptasi portrait dari gambar referensi pengguna, dibuat memakai Imagegen bawaan. Dipakai pada bagian hero untuk lebar layar maksimum 700px; desktop tetap memakai aset sebelumnya.
+
+Prompt: Create a portrait 9:16 adaptation of the supplied pixel-art night landscape. Preserve moon, angular clouds, tree, mountain, stone shrine, winding path, turquoise fireflies, crisp pixel art and dark indigo palette. Extend vertically without stretching, with quiet central sky for website text. No new characters, text, logo, or watermark.

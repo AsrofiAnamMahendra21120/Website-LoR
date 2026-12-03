@@ -31,3 +31,5 @@ Visual lingkungan adalah komposisi aset game, bukan screenshot gameplay. Teks me
 Untuk hosting statis kelak, unggah seluruh isi folder `Website`, termasuk `assets`. Website belum dipublikasikan. Sebelum publikasi, pastikan izin distribusi semua aset sesuai sumber aslinya; lisensi font tersedia di `assets/OFL.txt`.
 
 Seluruh teks memakai Pixelify Sans. Lapisan kunang-kunang melekat pada keseluruhan dokumen dan ikut bergulir bersama halaman (280 tersebar dari atas hingga footer di desktop, 140 di HP), tidak menghalangi klik, berhenti saat tab tidak aktif, dan disembunyikan pada pengaturan reduced motion. Semua pusaka ditampilkan tanpa filter kategori.
+
+Versi HP menggunakan `assets/hero-mobile-portrait.png` melalui elemen picture pada lebar <=700px. Hero memakai tinggi fleksibel, pilihan bestiarium dua kolom, kartu pusaka memiliki lebar minimum nol, serta target sentuh >=44px untuk kontrol utama. Pemeriksaan kode responsif dilakukan; preview visual browser belum terverifikasi karena akses file lokal diblokir kebijakan browser.
