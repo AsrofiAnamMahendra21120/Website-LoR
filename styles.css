@@ -79,42 +79,14 @@ dialog{width:min(860px,calc(100% - 32px));max-height:90svh;padding:0;background:
   .hero-bottom{font-size:11px}
 }
 
-/* Animate content as it enters the viewport, independent of hover transforms. */
+/* Fade at viewport edges without changing layout or existing hover effects. */
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-enter {
-    animation: scroll-enter 540ms cubic-bezier(.2, .65, .3, 1) var(--scroll-delay, 0ms) backwards;
+  .scroll-fade {
+    opacity: var(--scroll-opacity, 1);
+    translate: var(--scroll-translate, none);
   }
 
-  .scroll-enter:focus-within {
-    opacity: 1 !important;
-    translate: none !important;
-  }
-
-  @keyframes scroll-enter {
-    from {
-      opacity: .25;
-      translate: 0 16px;
-    }
-    to {
-      opacity: 1;
-      translate: none;
-    }
-  }
-
-  @media (min-width: 701px) {
-    .world-card:nth-child(2),
-    .relic-card:nth-child(3n + 2) {
-      --scroll-delay: 65ms;
-    }
-
-    .relic-card:nth-child(3n) {
-      --scroll-delay: 130ms;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .relic-card:nth-child(even) {
-      --scroll-delay: 65ms;
-    }
+  .scroll-fade:focus-within {
+    opacity: 1;
   }
 }

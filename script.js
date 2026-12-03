@@ -145,23 +145,101 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
 }
 
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const scrollReveal = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      if (!target.matches(':focus-within')) target.classList.add('scroll-enter');
-      scrollReveal.unobserve(target);
-    }
-  }, { rootMargin: '0px 0px 24px' });
-
-  const revealTargets = [
-    '.development-note', '.about-copy', '.character-scene',
+{
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fadeSelectors = [
+    '.hero-content', '.development-note', '.about-copy', '.character-scene',
     '.section-heading', '.world-card', '.asset-caption',
     '.creature-stage', '.creature-info', '.collection-note', '.relic-card',
     '.closing > *', 'footer > *'
   ];
+  const supportsTranslate = window.CSS?.supports('translate', '0 1px');
+  const fadeTargets = [...document.querySelectorAll(fadeSelectors.join(', '))].map(element => ({
+    element, opacity: 1, offset: 0
+  }));
+  let fadeFrame = 0;
+  let previousFrameTime;
 
-  document.querySelectorAll(revealTargets.join(', ')).forEach(target => scrollReveal.observe(target));
+  function applyFade(target, opacity, offset) {
+    if (opacity === target.opacity && offset === target.offset) return;
+    const { element } = target;
+    if (opacity === 1) {
+      element.classList.remove('scroll-fade');
+      element.style.removeProperty('--scroll-opacity');
+      element.style.removeProperty('--scroll-translate');
+    } else {
+      element.style.setProperty('--scroll-opacity', opacity.toFixed(3));
+      element.style.setProperty('--scroll-translate', offset ? `0 ${offset}px` : 'none');
+      element.classList.add('scroll-fade');
+    }
+    target.opacity = opacity;
+    target.offset = offset;
+  }
+
+  function updateScrollFade(time) {
+    fadeFrame = 0;
+    if (reducedMotion.matches) {
+      previousFrameTime = undefined;
+      for (const target of fadeTargets) applyFade(target, 1, 0);
+      return;
+    }
+
+    const { clientHeight: viewportHeight, clientWidth, scrollHeight } = document.documentElement;
+    const fadeDistance = Math.min(285, viewportHeight * .36);
+    if (fadeDistance === 0) return;
+    // Keep the first and last viewport readable where no more scrolling is possible.
+    const topAllowance = Math.max(0, fadeDistance - Math.max(0, window.scrollY));
+    const remainingScroll = Math.max(0, scrollHeight - viewportHeight - window.scrollY);
+    const bottomAllowance = Math.max(0, fadeDistance - remainingScroll);
+    const firstFrame = previousFrameTime === undefined;
+    const elapsed = firstFrame ? 0 : Math.min(time - previousFrameTime, 32);
+    previousFrameTime = time;
+    const travel = clientWidth <= 700 ? 18 : 24;
+    let stillFading = false;
+
+    // Read all bounds before updating styles. Remove our previous shift
+    // from the measured bounds to prevent feedback near viewport edges.
+    const nextFrame = fadeTargets.map(target => {
+      if (target.element.matches(':focus-within')) return { opacity: 1, offset: 0 };
+      const bounds = target.element.getBoundingClientRect();
+      const distanceFromTop = bounds.bottom - target.offset;
+      const distanceFromBottom = viewportHeight - (bounds.top - target.offset);
+      if (distanceFromTop <= 0 || distanceFromBottom <= 0) return { opacity: 0, offset: 0 };
+      const distance = Math.min(distanceFromTop + topAllowance, distanceFromBottom + bottomAllowance);
+      const progress = Math.min(1, distance / fadeDistance);
+
+      const desiredOpacity = progress * progress * (3 - 2 * progress);
+      const difference = desiredOpacity - target.opacity;
+      let opacity = desiredOpacity;
+      if (!firstFrame && Math.abs(difference) > .008) {
+        // Ease from the current opacity even if the user reverses direction mid-fade.
+        const fadeTime = difference > 0 ? 130 : 50;
+        opacity = desiredOpacity - difference * Math.exp(-elapsed / fadeTime);
+        stillFading = true;
+      }
+
+      const direction = distanceFromTop < distanceFromBottom ? -1 : 1;
+      const offset = supportsTranslate
+        ? Math.round(direction * (1 - opacity) * travel * 10) / 10
+        : 0;
+      return { opacity, offset };
+    });
+    nextFrame.forEach(({ opacity, offset }, index) => applyFade(fadeTargets[index], opacity, offset));
+    if (stillFading) queueScrollFade();
+  }
+
+  function queueScrollFade() {
+    if (!fadeFrame) fadeFrame = window.requestAnimationFrame(updateScrollFade);
+  }
+
+  window.addEventListener('scroll', queueScrollFade, { passive: true });
+  window.addEventListener('resize', queueScrollFade);
+  window.addEventListener('pageshow', queueScrollFade);
+  document.addEventListener('focusin', queueScrollFade);
+  document.addEventListener('focusout', queueScrollFade);
+  document.fonts?.ready.then(queueScrollFade);
+  reducedMotion.addEventListener?.('change', queueScrollFade);
+  queueScrollFade();
 }
 
 
